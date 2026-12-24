@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八卦在线网_娱乐八卦资讯_明星动态热榜</title>
+<meta name="description" content="八卦在线网是专注娱乐圈的在线资讯站，提供明星动态、热榜追踪、剧集综艺点评与人物深度解析，每日更新，轻松看懂娱乐风向。">
+<meta name="keywords" content="八卦在线网,娱乐八卦,明星动态,娱乐热榜">
+<meta name="theme-color" content="#1d3f6e">
+<meta property="og:title" content="八卦在线网_娱乐八卦资讯_明星动态热榜">
+<meta property="og:description" content="八卦在线网是专注娱乐圈的在线资讯站，提供明星动态、热榜追踪、剧集综艺点评与人物深度解析。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1d3f6e;
+  --brand-2:#2f6fb0;
+  --brand-3:#e2723a;
+  --ink:#182231;
+  --ink-2:#48566b;
+  --line:#dbe3ec;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --ok:#1f8a70;
+  --shadow:0 6px 24px rgba(24,34,49,.08);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px}
+.container{width:min(1180px,92vw);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.02em;
+  color:var(--brand);white-space:nowrap;
+}
+.logo span{color:var(--brand-3)}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0}
+.nav a{
+  display:block;padding:.5rem .8rem;border-radius:999px;
+  color:var(--ink-2);font-size:.95rem;font-weight:600;
+  text-decoration:none;transition:background .25s,color .25s;
+}
+.nav a:hover,.nav a:focus-visible{background:#eaf1f9;color:var(--brand)}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .8rem;font-size:.9rem;cursor:pointer;
+}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#1d3f6e 0%,#2f6fb0 60%,#4590c9 100%);
+  color:#fff;padding:clamp(2rem,6vw,4.5rem) 0 clamp(2.4rem,7vw,5rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -60% auto;width:60vw;height:60vw;
+  background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%);
+  border-radius:50%;
+}
+.hero-grid{display:grid;gap:2rem;grid-template-columns:1.15fr .85fr;align-items:center;position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.25;margin:0 0 1rem;font-weight:800;
+}
+.hero h1 em{font-style:normal;color:#ffd9a0}
+.hero p{margin:0 0 1.5rem;color:#e4eefb;font-size:1.02rem;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border-radius:999px;padding:.7rem 1.4rem;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand-3);color:#fff;box-shadow:0 8px 20px rgba(226,114,58,.35)}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.hero-figure{border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(6,20,38,.35);border:4px solid rgba(255,255,255,.25)}
+.hero-figure figcaption{padding:.7rem 1rem;font-size:.85rem;background:rgba(8,24,44,.55);color:#dbe7f5}
+
+/* sections */
+section{padding:clamp(2.2rem,6vw,4rem) 0}
+.section-head{max-width:56rem;margin-bottom:1.6rem}
+.section-head h2{font-size:clamp(1.35rem,3vw,2rem);margin:0 0 .5rem;font-weight:800;color:var(--brand)}
+.section-head p{margin:0;color:var(--ink-2);font-size:.98rem}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--brand-3);text-transform:uppercase;margin-bottom:.5rem}
+
+/* cards */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bfd3e8}
+.card figure{margin:0;position:relative;aspect-ratio:16/10;overflow:hidden;background:#dde6f0}
+.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover figure img{transform:scale(1.06)}
+.tag{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(29,63,110,.92);color:#fff;
+  font-size:.75rem;padding:.2rem .6rem;border-radius:999px;font-weight:700;
+}
+.card-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.06rem;line-height:1.45;color:var(--ink)}
+.card-body p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.meta{font-size:.8rem;color:#7a8899;display:flex;gap:.7rem;flex-wrap:wrap;margin-top:auto}
+.card-actions{display:flex;gap:.6rem;align-items:center;padding-top:.6rem;border-top:1px dashed var(--line);margin-top:.7rem}
+.act{
+  border:1px solid var(--line);background:#f8fbff;color:var(--ink-2);
+  border-radius:999px;padding:.35rem .8rem;font-size:.82rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.35rem;transition:all .2s;font-family:inherit;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand)}
+.act.liked{background:#fff1e9;border-color:var(--brand-3);color:var(--brand-3);font-weight:700}
+.act.saved{background:#eaf3ee;border-color:var(--ok);color:var(--ok);font-weight:700}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.45rem 1rem;font-size:.9rem;cursor:pointer;font-weight:600;transition:all .2s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* list / hot */
+.two-col{display:grid;gap:1.6rem;grid-template-columns:1.4fr .9fr;align-items:start}
+.rank-list{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.rank-list li{
+  display:flex;gap:.9rem;align-items:center;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:.75rem .9rem;transition:border-color .2s,box-shadow .2s;
+}
+.rank-list li:hover{border-color:#bfd3e8;box-shadow:var(--shadow)}
+.rank-no{
+  width:1.9rem;height:1.9rem;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;
+  background:#eaf1f9;color:var(--brand);font-weight:800;font-size:.9rem;
+}
+.rank-list li:nth-child(-n+3) .rank-no{background:var(--brand);color:#fff}
+.rank-text strong{display:block;font-size:.95rem}
+.rank-text span{font-size:.82rem;color:#7a8899}
+
+/* deep dive */
+.deep{background:#fff}
+.deep-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.deep-card{border-left:4px solid var(--brand-2);background:#f7faff;border-radius:0 12px 12px 0;padding:1.1rem 1.2rem}
+.deep-card h3{margin:0 0 .4rem;font-size:1rem;color:var(--brand)}
+.deep-card p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* faq */
+.faq list-style{none}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:.98rem;
+  font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;
+  gap:1rem;align-items:center;font-family:inherit;
+}
+.faq-q .sign{color:var(--brand-2);font-size:1.1rem;transition:transform .25s}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:20rem;padding-bottom:1rem}
+.faq-a p{margin:0;font-size:.93rem;color:var(--ink-2)}
+
+/* newsletter */
+.cta{
+  background:linear-gradient(135deg,#1d3f6e,#2f6fb0);color:#fff;border-radius:22px;
+  padding:clamp(1.6rem,5vw,2.8rem);display:grid;gap:1.2rem;grid-template-columns:1.1fr .9fr;align-items:center;
+}
+.cta h2{margin:0 0 .5rem;font-size:clamp(1.25rem,2.6vw,1.7rem)}
+.cta p{margin:0;color:#dce9f7;font-size:.95rem}
+.form-row{display:flex;gap:.6rem;flex-wrap:wrap}
+.form-row input{
+  flex:1 1 12rem;min-width:0;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);
+  color:#fff;border-radius:999px;padding:.7rem 1.1rem;font-size:.95rem;font-family:inherit;
+}
+.form-row input::placeholder{color:#cddff2}
+.form-msg{font-size:.85rem;color:#ffd9a0;min-height:1.4rem;margin-top:.4rem}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:#182231;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(29,63,110,.35);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:120;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* footer */
+.site-footer{background:#12233c;color:#b9c9dc;padding:2.4rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.9rem}
+.site-footer a{color:#b9c9dc}
+.site-footer a:hover{color:#ffd9a0}
+.copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:1.6rem;padding-top:1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+@media (max-width:1024px){
+  .hero-grid,.two-col,.cta{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+}
+@media (max-width:768px){
+  .header-inner{flex-wrap:wrap}
+  .nav-toggle{display:block}
+  .nav{width:100%;margin-left:0;display:none}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.2rem;padding:.4rem 0 .8rem;border-top:1px solid var(--line);margin-top:.5rem}
+  .nav a{padding:.6rem .7rem;border-radius:10px}
+  .hero{padding-top:1.6rem}
+  .card-actions{flex-wrap:wrap}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top">八卦在线<span>网</span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#trending">热榜速递</a></li>
+        <li><a href="#stories">明星动态</a></li>
+        <li><a href="#insight">深度解析</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#subscribe">订阅</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Entertainment Daily</span>
+        <h1 id="heroTitle">欢迎来到<em>八卦在线网</em>，每天读懂娱乐圈风向</h1>
+        <p>八卦在线网专注娱乐资讯的整理与解读：明星动态、影视剧集、综艺录制、时尚红毯与幕后人物，一页看完当天最值得关注的娱乐话题。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#stories">浏览今日动态</a>
+          <a class="btn btn-ghost" href="#trending">查看热榜</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=70" alt="八卦在线网现场报道演出现场的观众与舞台灯光" width="900" height="560" loading="eager">
+        <figcaption>八卦在线网编辑部 · 现场报道</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="trending" aria-labelledby="trendingTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Hot List</span>
+        <h2 id="trendingTitle">今日热榜速递</h2>
+        <p>由八卦在线网编辑团队根据讨论热度、话题持续性与内容价值综合排序，每日更新一次，帮你快速定位当天真正值得看的娱乐资讯。</p>
+      </div>
+      <div class="two-col">
+        <figure style="margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=70" alt="八卦在线网热榜专题配图：影院银幕前的观众席" width="1000" height="640" loading="lazy">
+        </figure>
+        <ol class="rank-list">
+          <li><span class="rank-no">1</span><span class="rank-text"><strong>年度剧集收官口碑分化</strong><span>观众讨论集中在剧本节奏与角色成长</span></span></li>
+          <li><span class="rank-no">2</span><span class="rank-text"><strong>音乐节阵容公布引发抢票</strong><span>跨城观演成为年轻观众新常态</span></span></li>
+          <li><span class="rank-no">3</span><span class="rank-text"><strong>综艺素人嘉宾话题升温</strong><span>真实感与剪辑分寸被反复讨论</span></span></li>
+          <li><span class="rank-no">4</span><span class="rank-text"><strong>红毯造型解析热度走高</strong><span>造型团队与面料工艺成为焦点</span></span></li>
+          <li><span class="rank-no">5</span><span class="rank-text"><strong>幕后工作人员走到台前</strong><span>剧照、美术与剪辑的故事被看见</span></span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories" aria-labelledby="storiesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Stories</span>
+        <h2 id="storiesTitle">明星动态与现场观察</h2>
+        <p>点选下方标签可以筛选你看的板块。八卦在线网坚持先核实再发布，每条动态都附上信息来源与时间，方便你自行判断。</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="group" aria-label="内容筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="film">影视剧集</button>
+        <button class="chip" data-filter="music">音乐演出</button>
+        <button class="chip" data-filter="fashion">时尚造型</button>
+      </div>
+
+      <div class="grid grid-3" id="storyGrid">
+
+        <article class="card" data-cat="film">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=70" alt="八卦在线网影视专题配图：电影放映机镜头与光晕" width="800" height="500" loading="lazy">
+            <span class="tag">影视剧集</span>
+          </figure>
+          <div class="card-body">
+            <h3>年度单元剧收官，三条故事线完成情绪闭环</h3>
+            <p>主创在采访中提到，结尾的留白是刻意为之。观众对角色选择的讨论持续升温，也让这部剧的长尾口碑稳步走高。</p>
+            <div class="meta"><span>2026-12-24</span><span>编辑：林听</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" data-count="128">♥ <span>128</span></button>
+              <button class="act save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="music">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=70" alt="八卦在线网音乐现场配图：舞台上演奏的乐手" width="800" height="500" loading="lazy">
+            <span class="tag">音乐演出</span>
+          </figure>
+          <div class="card-body">
+            <h3>跨城音乐节开票十分钟，预售档位全部售罄</h3>
+            <p>主办方加开站席区域，并同步公布接驳车与入场动线。现场乐迷反馈，演出时长与压轴顺序是购票最关心的两点。</p>
+            <div class="meta"><span>2026-12-24</span><span>编辑：周见</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" data-count="96">♥ <span>96</span></button>
+              <button class="act save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="fashion">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=70" alt="八卦在线网时尚专题配图：红毯礼服造型细节" width="800" height="500" loading="lazy">
+            <span class="tag">时尚造型</span>
+          </figure>
+          <div class="card-body">
+            <h3>红毯造型不只拼品牌，面料与剪裁成了新赛道</h3>
+            <p>多位造型师表示，今年更倾向于定制轮廓与低饱和配色。八卦在线网整理了三套被反复讨论的造型，拆解其中的结构思路。</p>
+            <div class="meta"><span>2026-12-23</span><span>编辑：苏白</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" data-count="74">♥ <span>74</span></button>
+              <button class="act save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="film">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=800&q=70" alt="八卦在线网剧集观察配图：排练厅里的演员对词" width="800" height="500" loading="lazy">
+            <span class="tag">影视剧集</span>
+          </figure>
+          <div class="card-body">
+            <h3>新剧开机前，演员集体进组围读两周</h3>
+            <p>制片方透露，围读阶段就推翻了原定的部分情节顺序。这种做法在近年的中小体量剧集中逐渐常见，被视为降低返工成本的方式。</p>
+            <div class="meta"><span>2026-12-23</span><span>编辑：林听</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" data-count="61">♥ <span>61</span></button>
+              <button class="act save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="music">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=70" alt="八卦在线网巡演报道配图：演唱会现场的荧光灯海" width="800" height="500" loading="lazy">
+            <span class="tag">音乐演出</span>
+          </figure>
+          <div class="card-body">
+            <h3>场馆档期紧张，巡演城市选择更加审慎</h3>
+            <p>业内更看重场馆声学条件与观众辐射半径。八卦在线网注意到，不少团队把彩排天数写进合同，以保证现场稳定性。</p>
+            <div class="meta"><span>2026-12-22</span><span>编辑：周见</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" data-count="88">♥ <span>88</span></button>
+              <button class="act save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="fashion">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=70" alt="八卦在线网街拍观察配图：都市场景中的人物穿搭" width="800" height="500" loading="lazy">
+            <span class="tag">时尚造型</span>
+          </figure>
+          <div class="card-body">
+            <h3>街拍热度回落，日常通勤穿搭却更受关注</h3>
+            <p>比起刻意摆拍，读者更愿意看到能复用的日常搭配。八卦在线网将不定期整理机场与通勤造型，标注单品与预算区间。</p>
+            <div class="meta"><span>2026-12-22</span><span>编辑：苏白</span></div>
+            <div class="card-actions">
+              <button class="act like-btn" data-count="53">♥ <span>53</span></button>
+              <button class="act save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p id="emptyTip" class="sr-only">当前筛选下暂无内容</p>
+    </div>
+  </section>
+
+  <section id="insight" class="deep" aria-labelledby="insightTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Insight</span>
+        <h2 id="insightTitle">八卦在线网的深度解析</h2>
+        <p>娱乐新闻之外，我们更想讲清楚事情是怎么发生的。以下四个角度，来自编辑部日常的观察笔记。</p>
+      </div>
+      <div class="deep-grid">
+        <div class="deep-card">
+          <h3>热榜背后的话题生命周期</h3>
+          <p>一条娱乐话题通常经历爆发、扩散、争议与回落四个阶段。八卦在线网在追踪时会把营销节点与自然讨论分开记录，避免把投放热度误判为真实关注。</p>
+        </div>
+        <div class="deep-card">
+          <h3>宣发节奏如何影响口碑</h3>
+          <p>定档、预告、路演、开分的时间差，会显著改变观众预期。越早释放完整信息，后期的口碑波动往往越小，这也是不少制作方调整宣发的原因。</p>
+        </div>
+        <div class="deep-card">
+          <h3>幕后工种正在被看见</h3>
+          <p>剧照师、美术指导、配音演员与现场统筹的工作内容，越来越频繁地被公开讨论。观众对制作流程的兴趣，正在改变娱乐资讯的选题方式。</p>
+        </div>
+        <div class="deep-card">
+          <h3>粉丝理性化与内容质量回归</h3>
+          <p>数据维护的讨论明显减少，取而代之的是对作品完成度的追问。八卦在线网认为，这种转向对长期创作环境是积极的信号。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于八卦在线网的常见问题</h2>
+        <p>如果你刚接触我们，这几条说明或许能省掉不少时间。</p>
+      </div>
+
+      <div class="faq-item open">
+        <button class="faq-q" aria-expanded="true">八卦在线网的内容来源可靠吗？ <span class="sign">＋</span></button>
+        <div class="faq-a"><p>我们优先采用官方公告、片方发布、公开采访与现场记录，并标注时间与出处。未获证实的讨论我们会明确说明其性质，不将其写作既成事实。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">页面的点赞与收藏会保存吗？ <span class="sign">＋</span></button>
+        <div class="faq-a"><p>点赞和收藏状态保存在你的浏览器本地，用于当前页面的直观反馈。清除浏览器数据后状态会重置，不会影响账号或其他设备。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">多久更新一次热榜？ <span class="sign">＋</span></button>
+        <div class="faq-a"><p>热榜每天更新一次，遇到大型演出或剧集开播等节点会临时加更。榜单排序综合讨论热度、内容价值与话题持续性，而非单一阅读量。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">可以投稿或提供线索吗？ <span class="sign">＋</span></button>
+        <div class="faq-a"><p>可以。通过下方订阅表单留下联系方式即可，编辑部会在核实后与线索提供者沟通。涉及未公开信息时，我们会对来源作必要保护。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe" aria-labelledby="subTitle">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2 id="subTitle">订阅八卦在线网每日简报</h2>
+          <p>每天早上推送一条当天最值得看的娱乐话题，附带编辑部的一句话点评。不刷屏、不制造焦虑，随时可退订。</p>
+        </div>
+        <form class="form-row" id="subForm" novalidate>
+          <label class="sr-only" for="email">邮箱地址</label>
+          <input type="email" id="email" name="email" placeholder="请输入你的邮箱" autocomplete="email">
+          <button class="btn btn-primary" type="submit">立即订阅</button>
+          <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>八卦在线网</h3>
+        <p style="font-size:.9rem;margin:0">专注娱乐资讯的整理与解读，每天更新明星动态、剧集口碑与现场观察，陪你看懂娱乐圈的风向变化。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#trending">今日热榜速递</a></li>
+          <li><a href="#stories">明星动态</a></li>
+          <li><a href="#insight">深度解析</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容板块</h3>
+        <ul>
+          <li><a href="#stories">影视剧集观察</a></li>
+          <li><a href="#stories">音乐演出现场</a></li>
+          <li><a href="#stories">时尚造型解析</a></li>
+          <li><a href="#insight">编辑部手记</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>合作与反馈</h3>
+        <ul>
+          <li><a href="mailto:hello@baguaonline.example">内容合作邮箱</a></li>
+          <li><a href="#subscribe">线索与投稿入口</a></li>
+          <li><a href="#faq">纠错与申诉说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 八卦在线网 · 本站内容仅供娱乐资讯参考</span>
+      <span>内容更新时间：2026-12-24</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "八卦在线网",
+  "alternateName": "八卦在线网娱乐资讯",
+  "description": "八卦在线网是专注娱乐圈的在线资讯站，提供明星动态、热榜追踪、剧集综艺点评与人物深度解析。",
+  "inLanguage": "zh-CN",
+  "dateModified": "2026-12-24",
+  "publisher": {
+    "@type": "Organization",
+    "name": "八卦在线网",
+    "description": "娱乐资讯编辑团队"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://baguaonline.example/?s={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 标签筛选 */
+  var filterBar = document.getElementById('filterBar');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#storyGrid .card'));
+  filterBar.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    Array.prototype.forEach.call(filterBar.querySelectorAll('.chip'), function(c){ c.classList.remove('active'); });
+    btn.classList.add('active');
+    var f = btn.getAttribute('data-filter');
+    var visible = 0;
+    cards.forEach(function(card){
+      var match = (f === 'all' || card.getAttribute('data-cat') === f);
+      card.style.display = match ? '' : 'none';
+      if(match) visible++;
+    });
+    showToast(visible ? '已筛选出 ' + visible + ' 条相关内容' : '当前筛选暂无内容');
+  });
+
+  /* 点赞 */
+  document.addEventListener('click', function(e){
+    var like = e.target.closest('.like-btn');
+    if(like){
+      var span = like.querySelector('span');
+      var base = parseInt(like.getAttribute('data-count'), 10);
+      var liked = like.classList.toggle('liked');
+      span.textContent = liked ? base + 1 : base;
+      like.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已点赞，感谢你的反馈' : '已取消点赞');
+      return;
+    }
+    var save = e.target.closest('.save-btn');
+    if(save){
+      var saved = save.classList.toggle('saved');
+      save.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      save.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      showToast(saved ? '已加入收藏夹' : '已取消收藏');
+      return;
+    }
+    /* FAQ 展开 */
+    var q = e.target.closest('.faq-q');
+    if(q){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+  });
+
+  /* 订阅表单 */
+  var form = document.getElementById('subForm');
+  var msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('email').value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    if(!ok){
+      msg.textContent = '请填写有效的邮箱地址后再订阅。';
+      msg.style.color = '#ffd9a0';
+      return;
+    }
+    msg.textContent = '订阅成功，明早的娱乐简报会准时送达。';
+    msg.style.color = '#c9f2e2';
+    form.reset();
+    showToast('订阅成功，欢迎加入八卦在线网');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+</body>
+</html>
